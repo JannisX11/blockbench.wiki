@@ -1,10 +1,13 @@
 # Plugins
 Plugins are scripts that you can add to Blockbench for additional functions. Plugins can be installed over the Plugin menu in Blockbench. You can make your own plugin and submit it here: [Plugin Submission Form](https://goo.gl/forms/DI5sKgFcY0Jyi4Ds2)
-To develop a plugin, create a `.js`-file. Add the plugin metadata like you can see in the demo plugin in this repository.
-Then write the actual plugin. You can make use of the Blockbench API. If you have any questions, feel free to ask me on the [Discord server](http://discord.gg/fZQbxbg). To test the plugin start Blockbench, open the Plugin menu and click on the folder button to load the file.
 
-# API
+To develop a plugin, create a `.js`-file. Add the plugin metadata like you can see in the demo plugin in this repository.
+Then write the actual plugin. You can make use of the Blockbench API. To test the plugin start Blockbench, open the Plugin menu and click on the folder button to load the file.
+
+If you have any questions, feel free to ask me on the [Discord server](http://discord.gg/fZQbxbg).
 #
+# API
+
 # The Blockbench Object
 API object for most methods and variables.
 
