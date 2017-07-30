@@ -1,9 +1,9 @@
-	<h3 id="blockbench">The Blockbench Object</h3>
-		<p>API object for most methods and variables.</p>
+# The Blockbench Object
+		API object for most methods and variables.</p>
 
-		<h5>Blockbench.registerEdit( name, icon, click )</h5>
-		<p>Creates an undo point and displays the action in the status bar</p>
-		<h6>name</h6>
+		## <h5>Blockbench.registerEdit( name, icon, click )</h5>
+		`__****<p>Creates an undo point and displays the action in the status bar</p>****__`
+		`<h6>name</h6>`
 		<p>Name / description of the edit.</p>
 
 		<h5>Blockbench.addMenuEntry( name )</h5>
