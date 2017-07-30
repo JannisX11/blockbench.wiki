@@ -1,6 +1,3 @@
-# Blockbench API
-
-
 # The Blockbench Object
 API object for most methods and variables.
 
@@ -41,6 +38,33 @@ The name of the file
 ### type
 File type / extension of the file
 
+## Blockbench.addListener( event_name, function )
+Adds a listener to a Blockbench event
+### event_name
+Name of the event. Can be
+* update_settings
+* change_texture_path
+* add_texture
+* add_cube
+* add_group
+or a custom event triggered with dispatchEvent
+### function
+Function that gets executed when the event fires
+
+## Blockbench.dispatchEvent( event_name, event )
+Triggers a Blockbench event
+### event_name
+Can be a custom event name of one of the events listed above
+### event
+Can be a Javascript event object or a custom object with information about the event. Gets send as an argument of the function added with Blockbench.addListener()
+
+## Blockbench.removeListener( event_name, function )
+Removes a listener from a Blockbench event
+### event_name
+Name of the event
+### function
+The function of the listener
+
 ## Blockbench.elements
 An array of all elements that are currently loaded
 
@@ -65,43 +89,55 @@ Platform/Operating system that Blockbench is running on
 API object for the canvas, mostly used to update elements and display them in the 3D preview
 
 ## Canvas.clear()
-Clears all cu
+Clears all elements from the canvas
 
 ## Canvas.updateAll()
-
+Re-displays all cubes in the canvas
 
 ## Canvas.updateSelected()
-
+Re-displays all selected cubes in the canvas
 
 ## Canvas.updateIndexes()
-
+Updates the uuid of all cubes in the canvas and removes them if they are invalid
 
 ## Canvas.updatePositions()
-
+Updates the position, size and rotation of all selected cubes
 
 ## Canvas.updateVisibility()
-
+Updates the visibility of all cubes
 
 ## Canvas.updateSelectedFaces()
-
+Updates the texture and uv of the faces of all selected cubes
 
 ## Canvas.updateAllFaces()
-
+Updates the texture and uv of the faces of all cubes
 
 ## Canvas.updateUVs()
-
+Updates the uv of the faces of all selected cubes
 
 ## Canvas.addCube( index )
-
+Adds the 3D object of a cube to the canvas. Remove the old one before!
+### index
+The index of the cube in the Blockbench.elements array
 
 ## Canvas.updateUV( index )
-
+Updates the uv of a cube
+### index
+The index of the cube in the Blockbench.elements array
 
 ## Canvas.adaptObjectFaces( mesh, obj )
-
+Updates the faces of a cube
+### mesh
+Threejs element of the cube
+### obj
+Cube() object
 
 ## Canvas.adaptObjectPosition( mesh, obj )
-
+Updates position, rotation and scale of a cube
+### mesh
+Threejs element of the cube
+### obj
+Cube() object
 
 
 # The OutlinerElement Object
