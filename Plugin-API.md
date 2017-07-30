@@ -16,14 +16,19 @@ Creates an undo point and displays the action in the status bar
 ### name
 Name / description of the edit.
 
-## Blockbench.addMenuEntry( name )
+## Blockbench.addMenuEntry( name, icon, click )
 Adds a menu entry to the Edit > Plugins menu
 ### name
-Name off the menu entry
+Name of the menu entry
 ### icon
 Icon string for the menu entry. Use Material icons: [material.io/icons](https://material.io/icons/)
 ### click
 The function to execute when the entry is clicked
+
+## Blockbench.removeMenuEntry( name )
+Removes an entry from the Edit > Plugins menu
+### name
+Name of the menu entry
 
 ## Blockbench.showMessage( message, location )
 Displays a custom message
