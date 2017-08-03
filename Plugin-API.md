@@ -11,7 +11,7 @@ If you have any questions, feel free to ask me on the [Discord server](http://di
 # The Blockbench Object
 API object for most methods and variables.
 
-## Blockbench.registerEdit( name, icon, click )
+## Blockbench.registerEdit( name )
 Creates an undo point and displays the action in the status bar
 ### name
 Name / description of the edit.
@@ -37,12 +37,14 @@ String. The text to display.
 ### location
 Where to display the message. Can be 'center' or 'status_bar'
 
-## Blockbench.import( type, callback )
+## Blockbench.import( type, callback [, extensions] )
 Opens a file dialog to open a specific file
 ### type
 File type / extension of the file
 ### callback
 Function that gets called when the file has been loaded. First argument is the file content. Second argument is the file path (not available in the web app)
+### extensions
+Desktop app only. An array of possible file extensions.
 
 ## Blockbench.export( content, name, type )
 Opens a file save menu on the desktop app to save a file or downloads the file directly in the web app.
