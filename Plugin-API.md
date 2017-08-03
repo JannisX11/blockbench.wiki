@@ -260,9 +260,9 @@ ID of the dialog
 The fade in and fade out time of the dialog in milliseconds
 
 ## Dialog.confirmEnabled
-If true, the confirm button of the dialog is disabled
+If false, the confirm button of the dialog is disabled
 ## Dialog.cancelEnabled
-If true, the cancel button of the dialog is disabled
+If false, the cancel button of the dialog is disabled
 ## Dialog.onConfirm
 Function to execute when the user confirms the dialog
 ## Dialog.onCancel
