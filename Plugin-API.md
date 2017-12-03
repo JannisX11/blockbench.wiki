@@ -37,6 +37,27 @@ String. The text to display.
 ### location
 Where to display the message. Can be 'center' or 'status_bar'
 
+## Blockbench.showMessageBox( options, callback )
+Shows a dialog with multiple buttons
+### options
+Object. The text to display.
+#### title
+Title of the dialog
+#### icon
+Icon of the dialog. Use Google Material icons.
+#### message
+Text in the dialog.
+#### buttons
+String-array. Contains the names of the buttons in the dialog
+#### width
+Number. Width of the dialog in pixels.
+#### confirm
+Number. ID that gets returned when the user presses the confirm key (Enter).
+#### cancel
+Number. ID that gets returned when the user presses the cancel key (Esc).
+### callback
+Function. Called when the user clicks a button in the dialog. First argument is the number of the clicked button.
+
 ## Blockbench.import( type, callback [, extensions] )
 Opens a file dialog to open a specific file
 ### type
