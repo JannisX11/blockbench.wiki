@@ -115,9 +115,12 @@ An object of all display settings that are currently loaded
 ## Blockbench.isWeb
 true if the app runs in a browser, false if the app runs in Electron
 
+## Blockbench.entity_mode
+true if Blockbench is in entity mode.
+
 ## Blockbench.version
 String of the current version of Blockbench. For example:
-`"1.5.0"`
+`"1.9.0"`
 
 ## Blockbench.platform
 Platform/Operating system that Blockbench is running on
@@ -125,6 +128,9 @@ Platform/Operating system that Blockbench is running on
 
 # The Canvas Object
 API object for the canvas, mostly used to update elements and display them in the 3D preview
+
+## Canvas.raycast()
+Finds the elements that the user is currently hovering over. Returns false if it can't find any objects.
 
 ## Canvas.clear()
 Clears all elements from the canvas
@@ -141,6 +147,9 @@ Updates the uuid of all cubes in the canvas and removes them if they are invalid
 ## Canvas.updatePositions()
 Updates the position, size and rotation of all selected cubes
 
+## Canvas.updateAllPositions()
+Updates the position, size and rotation of all cubes
+
 ## Canvas.updateVisibility()
 Updates the visibility of all cubes
 
@@ -153,15 +162,15 @@ Updates the texture and uv of the faces of all cubes
 ## Canvas.updateUVs()
 Updates the uv of the faces of all selected cubes
 
-## Canvas.addCube( index )
+## Canvas.addCube( cube )
 Adds the 3D object of a cube to the canvas. Remove the old one before!
-### index
-The index of the cube in the Blockbench.elements array
+### cube
+The cube
 
-## Canvas.updateUV( index )
+## Canvas.updateUV( cube )
 Updates the uv of a cube
-### index
-The index of the cube in the Blockbench.elements array
+### cube 
+The cube to update
 
 ## Canvas.adaptObjectFaces( mesh, obj )
 Updates the faces of a cube
@@ -217,6 +226,11 @@ Sets the auto UV property of the object to value
 # The Cube Object
 Cube object. Extends the OutlinerElement object
 
+## new Cube( data )
+Returns the size of the object
+### data
+An object that contains information to overwrite the defaults. For example: `{name: 'block'}`
+
 ## Object.size( axis )
 Returns the size of the object
 ### axis
@@ -263,6 +277,127 @@ Resolves the group and puts all child elements into the root group
 Executes a function for each group inside the group
 ### function
 The function to execute. First argument is the current object
+
+
+# The Texture Object
+Texture object.
+
+## new Texture( data)
+Used to select the group if the user clicks on it in the outliner
+### data
+An object with data that will overwrite the defaults.
+
+## Object.add()
+Adds the texture to Blockbench and initializes it.
+
+## Object.load( isDefault, reloading, callback)
+Loads the texture. Called internally by other functions.
+### isDefault
+true if the texture was loaded through the default resource pack function. Prevents Blockbench from trying to load it again if it fails.
+### reloading
+true if BLockbench is just reloading the texture. Prevents Blockbench from recalculating the resolution
+### callback
+Function. Gets called after the texture is fully loaded
+
+## Object.fromPath( path )
+Generates a texture from a path.
+### path
+Path of the texture file. Should be a .png file.
+
+## Object.fromDataURL( data_url )
+Generates a texture from a data url. Can be used to generate custom textures.
+### data_url
+Should be a base64 png data url.
+
+## Object.fromDefaultPack()
+Tries to load the texture from the default texture pack, if existing.
+
+## Object.reopen()
+Opens a dialog to allow the user to load a new file for the texture.
+
+## Object.refresh( single )
+Reloads the current texture if it is a linked texture
+### single
+If true, does not call update functions to save performance when reloading multiple textures.
+
+## Object.reloadTexture()
+Reloads the current texture. Alias for Texture.refresh(true)
+
+## Object.updateMaterial()
+Updates the three.js material of the texture.
+
+## Object.enableParticle()
+Sets this texture as the particle texture
+
+## Object.fillParticle()
+Sets this texture as particle texture if there isn't one already.
+
+## Object.javaTextureLink()
+Returns the link for the texture that is used in the Java blockmodel format.
+
+## Object.select()
+Selects this texture. Unselects all other textures
+
+## Object.generateFolder( path )
+Generates the folder variable out of the path.
+### path
+Required. The path it uses.
+
+## Object.generateFolder( path )
+Generates the folder variable out of the path.
+### path
+Required. The path it uses.
+
+## Object.generateFolder( path )
+Generates the folder variable out of the path.
+### path
+Required. The path it uses.
+
+## Object.extends( object )
+Extends the texture with the given data.
+### object
+Javascript object.
+
+## Object.apply( all )
+Applies the texture to the currently selected cubes
+### all
+If true, applies the texture to all faces instead of the selected one.
+
+## Object.openFolder()
+Opens the folder the texture is saved in in Explorer/Finder etc. Only works with linked textures.
+
+## Object.remove()
+Removes the texture.
+
+## Object.showContextMenu( event )
+Shows the context menu of the texture.
+### event
+Important for Blockbench to know where the mouse cursor is.
+
+## Object.openMenu()
+Opens the texture menu for the texture.
+
+## Object.download( linkBack )
+Downloads/saves the texture.
+### linkBack
+If true, Blockbench uses the path where the texture is saved and links it to the texture.
+
+## Object.toLink()
+Converts the texture to a link texture.
+### link
+Required. The new path for the texture.
+
+## Object.toBitmap()
+Converts the texture to a bitmap texture.
+
+## Object.convert()
+Shows a dialog to convert the texture from one mode into the other. Does not work in the web app.
+
+## Object.highlightModeToggle()
+Lets the mode toggle button blink three times.
+
+
+
 
 
 # The Dialog
