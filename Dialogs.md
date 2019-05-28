@@ -38,6 +38,8 @@ If false, the confirm button of the dialog is disabled
 If false, the cancel button of the dialog is disabled
 ## Dialog.onConfirm
 Function to execute when the user confirms the dialog
+### formData
+Result data of the dialog form
 ## Dialog.onCancel
 Function to execute when the user cancels the dialog
 ## Dialog.object
