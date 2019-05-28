@@ -24,7 +24,7 @@ placeholder: //Text to show when the input is empty
 text: //Text when using the text type. Supports markdown-style links.
 colorpicker: When using the type: color, the colorpicker action to use. (optional)
 min/max/step: Mimimum, Maximum and Step attributes for the number input
-nocolor: //Whether to skip the automatic colon added to the label
+nocolon: //Whether to skip the automatic colon added to the label
 height: //Height for textarea inputs
 ```
 
