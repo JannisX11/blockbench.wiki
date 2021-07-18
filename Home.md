@@ -1,1 +1,1 @@
-You can find the Blockbench plugin documentation on [JannisX11.github.io/blockbench-docs](https://jannisx11.github.io/blockbench-docs/)
+You are probably looking for the [Blockbench Wiki](https://blockbench.net/wiki)
